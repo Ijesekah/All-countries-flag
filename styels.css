@@ -39,3 +39,17 @@ body{
     box-shadow: 0 4px 12px rgba(0 ,0 , 0, 0.1);
     transition: 0.3s;
 }
+.flag-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%),300px));
+    width: 100%;
+    gap: 20px;
+    margin: auto;
+}
+.flag-image{
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+    border-radius: 8px;
+}
