@@ -37,7 +37,48 @@ function showFlags(countries) {
     grid.innerHTML = "";
 
     countries.forEach(country => {
-        const card
-    })
-    
+        const card = document.createElement("div");
+        card.className = "flag-grid";
+
+        card.innerHTML = `
+        <img src="${country.flags.png}" alt="Flag of ${country.name.common}" loading="lazy">
+            <h3>${country.name.common}</h3>
+            <p><strong>Capital</strong> ${country.capital[0]}</p>
+            <P><strong>Region:</strong> ${getContinent(country)}</P>
+            <p><strong>Population:</strong> ${country.population.toLocaleString()}</p>
+            `;
+
+            grid.appendChild(card);
+    });
+}
+
+function getContinet(c) {
+    if (c.region === "Americas") {
+        if (c.subregion === "South America") return "South America";
+        if (c.subregion === "Caribbean") return "North America";
+        if (c.subregion === "Central America") return "North America";
+        return "North America";
+    }
+    return c.region
+}
+
+function filterAndShow(){
+    let filtered = [...allCountries];
+
+    const search = searchInput.ariaValueMax.toLowerCase();
+    if (search) {
+        filtered = filtered.filter(c =>
+            c.name.common.toLowerCase().includes(search) || c.capital[0].toLowerCase().includes(search)
+        );
+    }
+
+    const region = regionFilter.value;
+    if (region !=="!All") {
+        filtered = filtered.filter(c => getContinet(c) === region); 
+    }
+    const sort = sortSelevt.value;
+    if (sort === "name-asc") {
+        filtered.sort((a, b) =>
+            a.name.common.localCompare(b.name.common));
+    }
 }
