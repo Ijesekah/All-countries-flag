@@ -22,5 +22,22 @@ fetch(API_URL)
         subregion: c.subregion,
         capital: c.capital,
         population: c.population
-    ))
+}));
+
+allCountries.sort(a,b) => a.name.common.localCompare(b.name.co.mmon));
+showFlags(allCountries);
 })
+.catch(error => {
+    console.error(error);
+    countText.textContent = "Unable to load flags - check internet";
+});
+
+function showFlags(countries) {
+    countText.textContent = `&{countries.length} / $ {allCountries.length} flags`;
+    grid.innerHTML = "";
+
+    countries.forEach(country => {
+        const card
+    })
+    
+}
