@@ -80,5 +80,18 @@ function filterAndShow(){
     if (sort === "name-asc") {
         filtered.sort((a, b) =>
             a.name.common.localCompare(b.name.common));
+    } else if (sort === "name-desc") {
+        filtered.sort((a,b) =>
+        b.name.common.localCompare(a.name.common));
+    } else if (sort === "poulation-desc") {
+        filtered.sort((a, b) => b.population - a.population);
+    } else if (sort === "population-asc") {
+        filtered.sort((a, b) => a.population - b.population);
     }
+
+    showFlags(filtered);
 }
+
+searchInput.addEventListener("input", filterAndShow);
+regionFilter.addEventListener("change", filterAndShow);
+sortSelect.addEventListener("change", filterAndShow)
