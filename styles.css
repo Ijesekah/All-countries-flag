@@ -46,10 +46,44 @@ body{
     gap: 20px;
     margin: auto;
 }
+.flag-card{
+    overflow: hidden;
+    transition: transform 0.3s ease, box shadow 0.3s ease;
+}
 .flag-image{
     width: 100%;
     height: 160px;
     object-fit: cover;
     display: block;
     border-radius: 8px;
+}
+.country-name{
+    padding: 0 12px;
+    min-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease, transform 0.3s ease, max-height 0.3s, padding 0.3 ease;
+}
+.country-info{
+    font-size: 15px;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    padding: 0 12px;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease, transform 0.3s ease, max-height 0.3s padding 0.3s ease;
+}
+.flag-card:hover .country-name{
+    max-height: 80px;
+    opacity: 1;
+    transform: translateY(0);
+    padding: 10px 12px 6px;
+}
+.flag-card:hover .country-info{
+    max-height: 72px;
+    opacity: 1;
+    transform: translateY(0);
+
+    padding: 6px 12px 12px;
 }
