@@ -5,93 +5,109 @@ const alphabetFilter = document.getElementById("alphabet");
 const cardinalFilter = document.getElementById("cardinal");
 const countText = document.querySelector(".count");
 
+const API_URL = "https://cdn.jsdelivr.net/gh/mledoze/countries@master/countries.json";
+
 let allCountries = [];
 
-const API_URL = "https://cdn.jsdelivr.net/gh/mledoze/countries@,master/countries.json"
-
 fetch(API_URL)
-.then(r => r.json())
-.then(data => {
-    const list = data.map(c => ({
-        c.name.common},
-        flags: {
-            png: `https://flagcdn.com/w320/${c.cca2.toLowerCase()}.png`,
-            svg: `https://flagcdn.com/${c.cca2.toLowerCase()}.svg`
-        },
-        region: c.region,
-        subregion: c.subregion,
-        capital: c.capital,
-        population: c.population
-}));
+    .then(response => {
+        if (!response.ok) {
+            throw new Error(`Countries request failed (${response.status})`);
+        }
+        return response.json();
+    })
+    .then(data => {
+        allCountries = data.map(country => ({
+            name: {
+                common: country.name.common
+            },
+            flags: {
+                png: `https://flagcdn.com/w320/${country.cca2.toLowerCase()}.png`,
+                svg: `https://flagcdn.com/${country.cca2.toLowerCase()}.svg`
+            },
+            region: country.region,
+            subregion: country.subregion,
+            capital: country.capital,
+            population: country.population
+        }));
 
-allCountries.sort(a,b) => a.name.common.localCompare(b.name.co.mmon));
-showFlags(allCountries);
-})
-.catch(error => {
-    console.error(error);
-    countText.textContent = "Unable to load flags - check internet";
-});
+        allCountries.sort((a, b) =>
+            a.name.common.localeCompare(b.name.common)
+        );
+        showFlags(allCountries);
+    })
+    .catch(error => {
+        console.error(error);
+        countText.textContent = "Unable to load flags - check your internet connection";
+    });
 
 function showFlags(countries) {
-    countText.textContent = `&{countries.length} / $ {allCountries.length} flags`;
+    countText.textContent = `${countries.length} / ${allCountries.length} flags`;
     grid.innerHTML = "";
 
     countries.forEach(country => {
         const card = document.createElement("div");
-        card.className = "flag-grid";
+        card.className = "flag-card";
 
+        const capital = country.capital?.[0] || "N/A";
         card.innerHTML = `
-        <img src="${country.flags.png}" alt="Flag of ${country.name.common}" loading="lazy">
+            <img class="flag-image" src="${country.flags.png}" alt="Flag of ${country.name.common}" loading="lazy">
             <h3>${country.name.common}</h3>
-            <p><strong>Capital</strong> ${country.capital[0]}</p>
-            <P><strong>Region:</strong> ${getContinent(country)}</P>
-            <p><strong>Population:</strong> ${country.population.toLocaleString()}</p>
-            `;
+            <p><strong>Capital:</strong> ${capital}</p>
+            <p><strong>Region:</strong> ${getContinent(country)}</p>
+            <p><strong>Population:</strong> ${country.population?.toLocaleString() ?? "N/A"}</p>
+        `;
 
-            grid.appendChild(card);
+        grid.appendChild(card);
     });
 }
 
-function getContinet(c) {
-    if (c.region === "Americas") {
-        if (c.subregion === "South America") return "South America";
-        if (c.subregion === "Caribbean") return "North America";
-        if (c.subregion === "Central America") return "North America";
+function getContinent(country) {
+    if (country.region === "Americas") {
+        if (country.subregion === "South America") {
+            return "South America";
+        }
         return "North America";
     }
-    return c.region
+    return country.region;
 }
 
-function filterAndShow(){
+function filterAndShow() {
     let filtered = [...allCountries];
 
-    const search = searchInput.ariaValueMax.toLowerCase();
+    const search = searchInput.value.trim().toLowerCase();
     if (search) {
-        filtered = filtered.filter(c =>
-            c.name.common.toLowerCase().includes(search) || c.capital[0].toLowerCase().includes(search)
+        filtered = filtered.filter(country =>
+            country.name.common.toLowerCase().includes(search) ||
+            country.capital?.[0]?.toLowerCase().includes(search)
         );
     }
 
-    const region = regionFilter.value;
-    if (region !=="!All") {
-        filtered = filtered.filter(c => getContinet(c) === region); 
+    const continent = continentFilter.value;
+    if (continent !== "all") {
+        filtered = filtered.filter(country =>
+            getContinent(country) === continent
+        );
     }
-    const sort = sortSelevt.value;
-    if (sort === "name-asc") {
-        filtered.sort((a, b) =>
-            a.name.common.localCompare(b.name.common));
-    } else if (sort === "name-desc") {
-        filtered.sort((a,b) =>
-        b.name.common.localCompare(a.name.common));
-    } else if (sort === "poulation-desc") {
-        filtered.sort((a, b) => b.population - a.population);
-    } else if (sort === "population-asc") {
-        filtered.sort((a, b) => a.population - b.population);
+
+    const letter = alphabetFilter.value;
+    if (letter !== "all") {
+        filtered = filtered.filter(country =>
+            country.name.common.toUpperCase().startsWith(letter)
+        );
+    }
+
+    const cardinal = cardinalFilter.value;
+    if (cardinal !== "all") {
+        filtered = filtered.filter(country =>
+            country.name.common.toLowerCase().startsWith(cardinal.toLowerCase())
+        );
     }
 
     showFlags(filtered);
 }
 
 searchInput.addEventListener("input", filterAndShow);
-regionFilter.addEventListener("change", filterAndShow);
-sortSelect.addEventListener("change", filterAndShow)
+continentFilter.addEventListener("change", filterAndShow);
+alphabetFilter.addEventListener("change", filterAndShow);
+cardinalFilter.addEventListener("change", filterAndShow);
