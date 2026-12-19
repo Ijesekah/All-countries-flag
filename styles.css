@@ -74,16 +74,12 @@ body{
     transform: translateY(8px);
     transition: opacity 0.3s ease, transform 0.3s ease, max-height 0.3s padding 0.3s ease;
 }
-.flag-card:hover .country-name{
-    max-height: 80px;
-    opacity: 1;
-    transform: translateY(0);
-    padding: 10px 12px 6px;
-}
 .flag-card:hover .country-info{
     max-height: 72px;
     opacity: 1;
     transform: translateY(0);
-
     padding: 6px 12px 12px;
+    cursor: pointer;
+    background-color: white;
+    border-radius: 8px;
 }

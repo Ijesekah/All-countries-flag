@@ -53,9 +53,12 @@ function showFlags(countries) {
         card.innerHTML = `
             <img class="flag-image" src="${country.flags.png}" alt="Flag of ${country.name.common}" loading="lazy">
             <h3>${country.name.common}</h3>
+            <div class="country-info">
             <p><strong>Capital:</strong> ${capital}</p>
             <p><strong>Region:</strong> ${getContinent(country)}</p>
             <p><strong>Population:</strong> ${country.population?.toLocaleString() ?? "N/A"}</p>
+            </div>
+           
         `;
 
         grid.appendChild(card);
