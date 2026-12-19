@@ -7,24 +7,17 @@ const countText = document.querySelector(".count");
 
 let allCountries = [];
 
-fetch("https://restcountries.com/v3.1/all?fields=name,flags,region,subregion,capital,population")
-    .then(response => {
-        if (!response.ok) {
-            throw new Error(`Unable to load countries (${response.status})`);
-        }
-        return response.json();
-    })
-    .then(data => {
-        allCountries = data.sort((a, b) =>
-            a.name.common.localeCompare(b.name.common)
-        );
-        showFlags(allCountries);
-    })
-    .catch(error => {
-        console.error(error);
-        countText.textContent = "Unable to load flags";
-    });
-
+fetch(API_URL)
+.then(r => r.json())
+.then(data => {
+    const list = data.map(c => ({
+        c.name.common},
+        flags: {
+            png: `https://flagcdn.com/w320/${c.cca2.toLowerCase()}.png`,
+            svg: `https://flagcdn.com/${c.cca2.toLowerCase()}.svg`
+        },
+    ))
+})
 function getContinent(c){
     if(c.region ==="Americas"){
         if(c.subregion && c.subregion.includes("South")) return "South America";
